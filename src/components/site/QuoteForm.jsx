@@ -45,14 +45,20 @@ export const QuoteForm = () => {
     if (!/^[6-9]\d{9}$/.test(form.mobile.replace(/\D/g, "").slice(-10))) { toast.error(q.invalidMobile); return; }
     setStatus("sending");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+     const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: "New Solar Lead - INCO SOLUTIONS", _captcha: "false", _template: "table",
-          "Full Name": form.name, "Mobile Number": form.mobile, Email: form.email || "-", "Property Type": form.property,
+          access_key: "a79eeb24-bef5-45e3-b828-8b12e66c25c4",
+          subject: "New Solar Lead - INCO SOLUTIONS",
+          from_name: "INCO SOLUTIONS Website",
+          "Full Name": form.name,
+          "Mobile Number": form.mobile,
+          Email: form.email || "-",
+          "Property Type": form.property,
           [form.sizeType === "bill" ? "Monthly Bill (₹)" : "Required Capacity (kW)"]: form.size,
-          "City / Locality": form.city, Message: form.message || "-",
+          "City / Locality": form.city,
+          Message: form.message || "-",
         }),
       });
       const data = await res.json().catch(() => ({}));
